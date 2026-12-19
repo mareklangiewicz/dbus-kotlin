@@ -21,6 +21,8 @@ plugins {
 
 defaultBuildTemplateForBasicJvmLib {
   // api: the generated interfaces expose dbus-java types. Last 3.x; 4+ breaks the api used here.
-  // Keep in sync with dbus-java-utils in ../dbus-kotlin/build.gradle.kts
-  add("api", "com.github.hypfvieh:dbus-java:3.3.2")
+  val dbusJavaVer = "3.3.2"
+  add("api", "com.github.hypfvieh:dbus-java:$dbusJavaVer")
+  // Gives dbus-java-utils the same version wherever :dbus-generated is used (the tests in :dbus-kotlin).
+  constraints { add("api", "com.github.hypfvieh:dbus-java-utils:$dbusJavaVer") }
 }

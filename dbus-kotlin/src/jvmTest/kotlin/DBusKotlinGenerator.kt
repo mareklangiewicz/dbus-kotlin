@@ -1,6 +1,5 @@
 import org.freedesktop.dbus.utils.bin.CreateInterface
 import org.freedesktop.dbus.utils.generator.InterfaceCodeGenerator
-import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable
 import pl.mareklangiewicz.dbuskotlin.dbusDefaultObjPath
@@ -13,7 +12,6 @@ import kotlin.test.fail
 
 // Changes the real system (wifi, monitors, files in this repo), so it never runs unless asked for.
 @EnabledIfEnvironmentVariable(named = "DBUS_INTEGRATION_TESTS", matches = "true")
-@Tag("integration")
 internal class DBusKotlinGenerator {
 
     fun dbusCreateInterface(
