@@ -1,5 +1,8 @@
 @file:Suppress("UnstableApiUsage")
 
+import pl.mareklangiewicz.deps.*
+import pl.mareklangiewicz.utils.extLib
+
 rootProject.name = "dbus-kotlin"
 
 
@@ -13,7 +16,6 @@ pluginManagement {
     gradlePluginPortal()
     google()
     mavenCentral()
-    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
   }
 
   // Opt-in through the environment, so this region is identical in every project and no flag has
@@ -30,8 +32,8 @@ pluginManagement {
 }
 
 plugins {
-  id("pl.mareklangiewicz.deps.settings") version "0.4.65" // https://plugins.gradle.org/search?term=mareklangiewicz
-  id("com.gradle.develocity") version "4.6.0" // https://docs.gradle.com/develocity/gradle-plugin/
+  id("pl.mareklangiewicz.deps.settings") version "0.4.75" // https://plugins.gradle.org/search?term=mareklangiewicz
+  id("com.gradle.develocity") version "4.6.2" // https://docs.gradle.com/develocity/gradle-plugin/
 }
 
 develocity {
@@ -50,6 +52,17 @@ develocity {
 }
 
 // endregion [[My Settings Stuff]]
+
+gradle.extLib = lib(
+  info = myLibInfo(
+    name = "dbus-kotlin",
+    description = "D-Bus for Kotlin",
+    githubUrl = "https://github.com/mareklangiewicz/dbus-kotlin",
+    version = Ver(0, 0, 10),
+  ),
+  flags = LibFlags(withJs = false, withLinuxX64 = false), // dbus-java is jvm only
+  withCompose = false,
+)
 
 include(":dbus-kotlin")
 include(":dbus-generated")

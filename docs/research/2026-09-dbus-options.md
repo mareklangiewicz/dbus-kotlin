@@ -2,6 +2,9 @@
 
 Researched 2026-09-28, before touching any code. The repo was last touched in July 2021.
 
+**Update 2026-12-19:** the build moved to the DepsKt 0.4.75 templates, jitpack publishing is gone, and dbus-java
+is at 3.3.2 (the last 3.x). The code itself is unchanged, and the decision recommended below is still open.
+
 ## What this repo is today
 
 - `dbus-kotlin/src/jvmMain/kotlin/DBusKotlin.kt`, about 160 lines: thin helpers over **dbus-java 3.x**
